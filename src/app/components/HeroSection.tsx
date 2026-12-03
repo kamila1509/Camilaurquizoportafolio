@@ -2,7 +2,8 @@ import { Download, Sparkles, Heart } from "lucide-react";
 import { motion } from "motion/react";
 import callieImg from "../../imports/callie.png";
 import profileImg from "../../imports/me.webp";
-import cvPdfUrl from "../../imports/K-LAGAN- REACT DEV_Camila Urquizo.pdf?url";
+import cvPdfUrlEn from "../../imports/CV_Camila_Urquizo_Mobile_React_EN.pdf?url";
+import cvPdfUrlEs from "../../imports/CV_Camila_Urquizo_Mobile_React_ES.pdf?url";
 
 interface HeroSectionProps {
   language: "en" | "es";
@@ -118,8 +119,8 @@ export function HeroSection({ language }: HeroSectionProps) {
             </div>
 
             <motion.a
-              href={cvPdfUrl}
-              download="Camila-Urquizo-CV.pdf"
+              href={language === "es" ? cvPdfUrlEs : cvPdfUrlEn}
+              download={language === "es" ? "Camila-Urquizo-CV-ES.pdf" : "Camila-Urquizo-CV-EN.pdf"}
               whileHover={{ scale: 1.05, boxShadow: "0 12px 40px rgba(255, 137, 192, 0.4)" }}
               whileTap={{ scale: 0.95 }}
               className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-primary to-accent text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all"
