@@ -26,6 +26,13 @@ export function EducationProjectsSection({ language }: EducationProjectsSectionP
       projectsTitle: "Key product contexts",
       projects: [
         {
+          name: "Field-service app for home-assistance technicians (Android)",
+          description:
+            "Android work-tool app for technicians and independent home-assistance providers, for an insurance-sector client. Multi-module MVVM / Clean Architecture in Kotlin and Jetpack Compose (Coroutines & Flow, Koin, Retrofit, Room, Auth0, Firebase), a REST backend (~100 endpoints) on SQL Server, and Azure DevOps pipelines with SonarQube and Checkmarx. Built with an AI-assisted Spec-Driven Development workflow.",
+          tags: ["Kotlin", "Jetpack Compose", "Clean Architecture", "SQL Server", "Azure DevOps", "GitHub Copilot"],
+          impact: "K-LAGAN",
+        },
+        {
           name: "Insurance management platform",
           description:
             "Frontend for insurance operations: quote generation, product configuration, complex workflows. React, TypeScript, Redux, Redux-Saga, Sass, REST, Jest, and Azure DevOps in an international team.",
@@ -66,6 +73,13 @@ export function EducationProjectsSection({ language }: EducationProjectsSectionP
       },
       projectsTitle: "Contextos de producto",
       projects: [
+        {
+          name: "App de servicio en campo para técnicos de asistencia en el hogar (Android)",
+          description:
+            "App Android de herramientas de trabajo para técnicos y proveedores autónomos de asistencia en el hogar, para un cliente del sector seguros. Arquitectura MVVM / Clean Architecture multimódulo en Kotlin y Jetpack Compose (corrutinas y Flow, Koin, Retrofit, Room, Auth0, Firebase), backend REST (~100 endpoints) sobre SQL Server y pipelines en Azure DevOps con SonarQube y Checkmarx. Desarrollada con un flujo de Spec-Driven Development asistido por IA.",
+          tags: ["Kotlin", "Jetpack Compose", "Clean Architecture", "SQL Server", "Azure DevOps", "GitHub Copilot"],
+          impact: "K-LAGAN",
+        },
         {
           name: "Plataforma de gestión de seguros",
           description:
@@ -239,14 +253,14 @@ export function EducationProjectsSection({ language }: EducationProjectsSectionP
           <h3 className="text-xl font-bold text-foreground mb-6 text-center">
             {language === "en" ? "Other strengths (from CV)" : "Otras fortalezas (del CV)"}
           </h3>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6">
             {[
               {
                 icon: "☁️",
                 text:
                   language === "en"
-                    ? "Backend on AWS: Lambda functions with DynamoDB"
-                    : "Backend en AWS: funciones Lambda con DynamoDB",
+                    ? "Backend: REST services and SQL Server stored procedures; AWS Lambda with DynamoDB"
+                    : "Backend: servicios REST y stored procedures en SQL Server; AWS Lambda con DynamoDB",
               },
               { icon: "🌐", text: language === "en" ? "Internationalization (e.g. react-intl)" : "Internacionalización (p. ej. react-intl)" },
               {
@@ -255,6 +269,13 @@ export function EducationProjectsSection({ language }: EducationProjectsSectionP
                   language === "en"
                     ? "QA automation (Selenium) & observability (Datadog, Google Analytics)"
                     : "Automatización QA (Selenium) y observabilidad (Datadog, Google Analytics)",
+              },
+              {
+                icon: "🧠",
+                text:
+                  language === "en"
+                    ? "AI applied to development: Spec-Driven Development, Copilot agents, reusable prompts & skills, Claude for diagnosis and docs"
+                    : "IA aplicada al desarrollo: Spec-Driven Development, agentes de Copilot, prompts y skills reutilizables, Claude para diagnóstico y documentación",
               },
             ].map((cert, i) => (
               <motion.div
