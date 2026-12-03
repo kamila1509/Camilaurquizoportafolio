@@ -1,4 +1,9 @@
-import { GraduationCap, FolderKanban, ExternalLink, Github } from "lucide-react";
+import { GraduationCap, FolderKanban, ExternalLink, Github, Download, Sprout } from "lucide-react";
+import mealPlannerIcon from "../../imports/mealplanner-icon.png";
+
+const MEALPLANNER_APK_URL = "https://github.com/kamila1509/MealPlanner/releases/latest/download/MealPlanner.apk";
+const MEALPLANNER_REPO_URL = "https://github.com/kamila1509/MealPlanner";
+const MEALPLANNER_TAGS = ["Kotlin", "Jetpack Compose", "Clean Architecture", "Room", "Firestore", "Hilt", "Firebase AI Logic", "Gemini", "GitHub Actions"];
 import { motion } from "motion/react";
 
 interface EducationProjectsSectionProps {
@@ -22,6 +27,17 @@ export function EducationProjectsSection({ language }: EducationProjectsSectionP
           school: "National University Federico Villarreal (UNFV)",
           detail: "Lima, Peru",
         },
+      },
+      personalTitle: "Personal project",
+      personalProject: {
+        name: "MealPlanner: AI-powered meal planner (Android)",
+        description:
+          "An Android app I built for my everyday life: it plans the week's meals, builds the shopping list grouped by supermarket aisle and estimates its cost using Mercadona's catalog. It suggests recipes with AI (Gemini) from what's in your fridge, imports recipes from text, photos or Excel and syncs your data across devices. Clean Architecture with Kotlin and Jetpack Compose, Room + Firestore, Hilt, Firebase AI Logic with App Check and automated releases with GitHub Actions.",
+        footer: "Personal project · Android 7.0+",
+        download: "Download APK",
+        code: "View code",
+        note: "Requires allowing installs from unknown sources",
+        iconAlt: "MealPlanner app icon",
       },
       projectsTitle: "Key product contexts",
       projects: [
@@ -70,6 +86,17 @@ export function EducationProjectsSection({ language }: EducationProjectsSectionP
           school: "Universidad Nacional Federico Villarreal (UNFV)",
           detail: "Lima, Perú",
         },
+      },
+      personalTitle: "Proyecto personal",
+      personalProject: {
+        name: "MealPlanner: planificador de comidas con IA (Android)",
+        description:
+          "App Android que hice para mi día a día: organiza el menú de la semana, genera la lista de la compra por secciones del súper y estima su precio con el catálogo de Mercadona. Sugiere recetas con IA (Gemini) a partir de lo que tienes en la nevera, importa recetas desde texto, foto o Excel y sincroniza tus datos entre dispositivos. Clean Architecture con Kotlin y Jetpack Compose, Room + Firestore, Hilt, Firebase AI Logic con App Check y releases automáticas con GitHub Actions.",
+        footer: "Proyecto personal · Android 7.0+",
+        download: "Descargar APK",
+        code: "Ver código",
+        note: "Requiere permitir instalar apps de origen desconocido",
+        iconAlt: "Icono de la app MealPlanner",
       },
       projectsTitle: "Contextos de producto",
       projects: [
@@ -240,6 +267,79 @@ export function EducationProjectsSection({ language }: EducationProjectsSectionP
                 </motion.div>
               ))}
             </div>
+
+            {/* Personal project */}
+            <div className="flex items-center gap-3 mt-10 mb-4">
+              <Sprout className="w-6 h-6 text-primary" />
+              <h3 className="text-2xl font-bold text-foreground">{t.personalTitle}</h3>
+            </div>
+
+            <motion.div
+              initial={{ x: 50, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              whileHover={{ x: 4, boxShadow: "var(--shadow-kawaii)" }}
+              className="bg-gradient-to-br from-card via-primary/5 to-accent/10 rounded-3xl p-6 shadow-lg border-2 border-primary/30 transition-all group"
+            >
+              <div className="flex items-start gap-4 mb-4">
+                <img
+                  src={mealPlannerIcon}
+                  alt={t.personalProject.iconAlt}
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  className="w-16 h-16 rounded-2xl shadow-md shrink-0"
+                />
+                <h4 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors self-center">
+                  {t.personalProject.name}
+                </h4>
+              </div>
+
+              <p className="text-foreground/70 mb-4 leading-relaxed">{t.personalProject.description}</p>
+
+              <div className="flex flex-wrap gap-2 mb-5">
+                {MEALPLANNER_TAGS.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1 bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 rounded-full text-sm font-medium"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 mb-3">
+                <motion.a
+                  href={MEALPLANNER_APK_URL}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-accent text-white rounded-full font-semibold shadow-lg"
+                >
+                  <Download className="w-4 h-4" />
+                  {t.personalProject.download}
+                </motion.a>
+                <motion.a
+                  href={MEALPLANNER_REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-secondary/50 hover:bg-secondary rounded-full font-semibold transition-colors"
+                >
+                  <Github className="w-4 h-4" />
+                  {t.personalProject.code}
+                </motion.a>
+              </div>
+              <p className="text-xs text-muted-foreground mb-4">{t.personalProject.note}</p>
+
+              <div className="flex items-center gap-2 text-primary font-semibold text-sm">
+                <span className="text-xl" aria-hidden>
+                  🌱
+                </span>
+                <span>{t.personalProject.footer}</span>
+              </div>
+            </motion.div>
           </div>
         </div>
 
