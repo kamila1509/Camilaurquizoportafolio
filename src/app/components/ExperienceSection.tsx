@@ -15,7 +15,7 @@ export function ExperienceSection({ language }: ExperienceSectionProps) {
         {
           company: "K-LAGAN",
           position: "Mobile Developer (Android)",
-          period: "2025 - Present",
+          period: "2026 - Present",
           description:
             "Current project: end-to-end ownership of a field-service Android app for home-assistance technicians and independent providers, for an insurance-sector client. Kotlin, Jetpack Compose and multi-module MVVM / Clean Architecture (Coroutines & Flow, Koin, Retrofit, Room, Auth0, Firebase), plus the app's REST backend and SQL Server stored procedures, production incident diagnosis with Azure Application Insights (KQL), and Google Play releases.",
           achievements: [
@@ -29,7 +29,7 @@ export function ExperienceSection({ language }: ExperienceSectionProps) {
         {
           company: "K-LAGAN",
           position: "React Software Developer",
-          period: "2023 - Present",
+          period: "2023 - 2026",
           description:
             "Scalable frontends for an insurance management platform: quotes, product configuration, and complex flows. React, TypeScript, Redux and Redux-Saga, Sass, accessible UIs, REST (Axios), Jest, and collaboration in Azure DevOps CI/CD. I also use Google Analytics and Datadog to understand usage and system health in production.",
           achievements: [
@@ -83,7 +83,7 @@ export function ExperienceSection({ language }: ExperienceSectionProps) {
         {
           company: "K-LAGAN",
           position: "Desarrolladora móvil (Android)",
-          period: "2025 - Presente",
+          period: "2026 - Presente",
           description:
             "Proyecto actual: titularidad de punta a punta de una app Android de servicio en campo para técnicos y proveedores autónomos de asistencia en el hogar, para un cliente del sector seguros. Kotlin, Jetpack Compose y arquitectura MVVM / Clean Architecture multimódulo (corrutinas y Flow, Koin, Retrofit, Room, Auth0, Firebase), además del backend REST de la app y los stored procedures en SQL Server, diagnóstico de incidencias de producción con Azure Application Insights (KQL) y publicaciones en Google Play.",
           achievements: [
@@ -97,7 +97,7 @@ export function ExperienceSection({ language }: ExperienceSectionProps) {
         {
           company: "K-LAGAN",
           position: "React Software Developer",
-          period: "2023 - Presente",
+          period: "2023 - 2026",
           description:
             "Frontends escalables para una plataforma de gestión de seguros: cotizaciones, configuración de productos y flujos complejos. React, TypeScript, Redux y Redux-Saga, Sass, UI accesible, REST (Axios), Jest y colaboración en CI/CD con Azure DevOps. Uso de Google Analytics y Datadog para analítica de uso y salud de sistemas en producción.",
           achievements: [
