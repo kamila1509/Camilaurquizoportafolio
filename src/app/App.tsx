@@ -8,7 +8,6 @@ import { EducationProjectsSection } from "./components/EducationProjectsSection"
 import { Footer } from "./components/Footer";
 import { KawaiiCursor } from "./components/KawaiiCursor";
 import { ChatBot } from "./components/ChatBot";
-import { KawaiiLoader } from "./components/KawaiiLoader";
 import {
   SafariThemeSplash,
   type SafariThemeSwitchTarget,
@@ -21,15 +20,11 @@ import {
 import { motion } from "motion/react";
 
 const SAFARI_THEME_SWITCH_MS = 700;
-const KAWAII_DURATION_MS = 2000;
-
-type LoadPhase = "kawaii" | "ready";
 
 export default function App() {
   const [isDark, setIsDark] = useState(() => getStoredIsDark());
   const [language, setLanguage] = useState<"en" | "es">("en");
   const [showKawaiiCursor, setShowKawaiiCursor] = useState(true);
-  const [phase, setPhase] = useState<LoadPhase>("kawaii");
   const [safariThemeSwitch, setSafariThemeSwitch] =
     useState<SafariThemeSwitchTarget | null>(null);
   const safariInitEndRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -102,16 +97,6 @@ export default function App() {
     };
   }, [safariThemeSwitch, isDark]);
 
-  useEffect(() => {
-    if (phase === "kawaii") {
-      const t = window.setTimeout(() => {
-        setPhase("ready");
-      }, KAWAII_DURATION_MS);
-      return () => clearTimeout(t);
-    }
-    return;
-  }, [phase]);
-
   // Scroll to top button
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -127,10 +112,6 @@ export default function App() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  if (phase === "kawaii") {
-    return <KawaiiLoader language={language} />;
-  }
 
   return (
     <div className="min-h-screen relative w-full min-w-0 max-w-full overflow-x-clip">

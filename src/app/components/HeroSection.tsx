@@ -1,7 +1,7 @@
 import { Download, Sparkles, Heart } from "lucide-react";
 import { motion } from "motion/react";
 import callieImg from "../../imports/callie.png";
-import profileImg from "../../imports/me.png";
+import profileImg from "../../imports/me.webp";
 import cvPdfUrl from "../../imports/K-LAGAN- REACT DEV_Camila Urquizo.pdf?url";
 
 interface HeroSectionProps {
