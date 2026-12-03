@@ -79,7 +79,7 @@ export function ChatBot({ language, theme }: ChatBotProps) {
       technologies:
         "Stack highlights: React, React Native, Android (Kotlin, Jetpack Compose), Next.js, Vue, Angular, TypeScript, JavaScript, HTML, CSS, Sass. State: Redux, Redux-Saga, React Query, Zustand. Testing: Jest, React Testing Library, Vitest, Cypress, Enzyme, plus QA automation with Selenium. I also work with Google Analytics, Datadog, Git, GitLab, Azure DevOps, Vite, Webpack, Storybook, AWS (Amplify, S3, CloudFront), SQL Server, and AI in development (Spec-Driven Development with Copilot agents, Claude). Ask for detail on any area. 🚀",
       projects:
-        "Key contexts: field-service Android app for home-assistance technicians (insurance-sector client) at K-LAGAN; insurance management platform (quotes & product config) at K-LAGAN; mining instrumentation monitoring SPA at Start Cloud Peru; Nu Skin Vera (skincare & ecommerce) with Globant. International clients and full lifecycle delivery. 🌟",
+        "Key contexts: field-service Android app for home-assistance technicians (insurance-sector client) at K-LAGAN; insurance management platform (quotes & product config) at K-LAGAN; mining instrumentation monitoring SPA at Start Cloud Peru; Nu Skin Vera (skincare & ecommerce) with Globant. International clients and full lifecycle delivery. I also built a personal project, MealPlanner, an AI-powered meal-planning Android app you can download from the projects section. 🌟",
       education:
         "I completed a Master’s in Web Application and Services Development at Universitat Internacional Valenciana (VIU, Valencia, 2024) and my bachelor’s in Computer Engineering at UNFV, Lima, Peru. 📚",
       languages:
@@ -93,7 +93,7 @@ export function ChatBot({ language, theme }: ChatBotProps) {
       technologies:
         "Stack: React, React Native, Android (Kotlin, Jetpack Compose), Next.js, Vue, Angular, TypeScript, JavaScript, HTML, CSS, Sass. Estado: Redux, Redux-Saga, React Query, Zustand. Testing: Jest, React Testing Library, Vitest, Cypress, Enzyme, y automatización QA con Selenium. También trabajo con Google Analytics, Datadog, Git, GitLab, Azure DevOps, Vite, Webpack, Storybook, AWS (Amplify, S3, CloudFront), SQL Server e IA aplicada al desarrollo (Spec-Driven Development con agentes de Copilot, Claude). Pregúntame por un bloque. 🚀",
       projects:
-        "Contextos clave: app Android de servicio en campo para técnicos de asistencia en el hogar (cliente del sector seguros) en K-LAGAN; plataforma de gestión de seguros (cotización y producto) en K-LAGAN; monitoreo de instrumentación minera en Start Cloud Perú; Nu Skin Vera (skincare y ecommerce) con Globant. Clientes internacionales y entrega de punta a punta. 🌟",
+        "Contextos clave: app Android de servicio en campo para técnicos de asistencia en el hogar (cliente del sector seguros) en K-LAGAN; plataforma de gestión de seguros (cotización y producto) en K-LAGAN; monitoreo de instrumentación minera en Start Cloud Perú; Nu Skin Vera (skincare y ecommerce) con Globant. Clientes internacionales y entrega de punta a punta. También tengo un proyecto personal, MealPlanner, una app Android para planificar comidas con IA que puedes descargar desde la sección de proyectos. 🌟",
       education:
         "Máster en Desarrollo de Aplicaciones y Servicios Web en la VIU (Valencia, 2024) y grado en Ingeniería de Computación en la UNFV, Lima, Perú. 📚",
       languages:
