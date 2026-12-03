@@ -75,11 +75,11 @@ export function ChatBot({ language, theme }: ChatBotProps) {
   const botResponses = {
     en: {
       experience:
-        "I have 7+ years in frontend, mainly React and React Native, with TypeScript, Redux, and REST integration. I’m a Senior React Software Developer at K-LAGAN since 2023. Before that: Start Cloud Peru (mining monitoring SPA, 2022–2023), Globant on Nu Skin Vera (2020–2023), and Belatrix (2019–2020) with Angular, Vue, and web/mobile. 💻",
+        "I have 7+ years in frontend, mainly React and React Native, with TypeScript, Redux, and REST integration. I’m a Senior React Software Developer at K-LAGAN since 2023, and in my current project I own a native Android app end to end (Kotlin, Jetpack Compose, its backend and SQL Server) for an insurance-sector client. Before that: Start Cloud Peru (mining monitoring SPA, 2022–2023), Globant on Nu Skin Vera (2020–2023), and Belatrix (2019–2020) with Angular, Vue, and web/mobile. 💻",
       technologies:
-        "Stack highlights: React, React Native, Next.js, Vue, Angular, TypeScript, JavaScript, HTML, CSS, Sass. State: Redux, Redux-Saga, React Query, Zustand. Testing: Jest, React Testing Library, Vitest, Cypress, Enzyme, plus QA automation with Selenium. I also work with Google Analytics, Datadog, Git, GitLab, Azure DevOps, Vite, Webpack, Storybook, AWS (Amplify, S3, CloudFront). Ask for detail on any area. 🚀",
+        "Stack highlights: React, React Native, Android (Kotlin, Jetpack Compose), Next.js, Vue, Angular, TypeScript, JavaScript, HTML, CSS, Sass. State: Redux, Redux-Saga, React Query, Zustand. Testing: Jest, React Testing Library, Vitest, Cypress, Enzyme, plus QA automation with Selenium. I also work with Google Analytics, Datadog, Git, GitLab, Azure DevOps, Vite, Webpack, Storybook, AWS (Amplify, S3, CloudFront), SQL Server, and AI in development (Spec-Driven Development with Copilot agents, Claude). Ask for detail on any area. 🚀",
       projects:
-        "Key contexts: insurance management platform (quotes & product config) at K-LAGAN; mining instrumentation monitoring SPA at Start Cloud Peru; Nu Skin Vera (skincare & ecommerce) with Globant. International clients and full lifecycle delivery. 🌟",
+        "Key contexts: field-service Android app for home-assistance technicians (insurance-sector client) at K-LAGAN; insurance management platform (quotes & product config) at K-LAGAN; mining instrumentation monitoring SPA at Start Cloud Peru; Nu Skin Vera (skincare & ecommerce) with Globant. International clients and full lifecycle delivery. 🌟",
       education:
         "I completed a Master’s in Web Application and Services Development at Universitat Internacional Valenciana (VIU, Valencia, 2024) and my bachelor’s in Computer Engineering at UNFV, Lima, Peru. 📚",
       languages:
@@ -89,11 +89,11 @@ export function ChatBot({ language, theme }: ChatBotProps) {
     },
     es: {
       experience:
-        "Tengo más de 7 años en frontend, sobre todo React y React Native, con TypeScript, Redux e integración REST. En K-LAGAN soy Senior React Software Developer desde 2023. Antes: Start Cloud Perú (SPA de monitoreo minero, 2022–2023), Globant en Nu Skin Vera (2020–2023) y Belatrix (2019–2020) con Angular, Vue y web/móvil. 💻",
+        "Tengo más de 7 años en frontend, sobre todo React y React Native, con TypeScript, Redux e integración REST. En K-LAGAN soy Senior React Software Developer desde 2023 y en mi proyecto actual llevo de punta a punta una app Android nativa (Kotlin, Jetpack Compose, su backend y SQL Server) para un cliente del sector seguros. Antes: Start Cloud Perú (SPA de monitoreo minero, 2022–2023), Globant en Nu Skin Vera (2020–2023) y Belatrix (2019–2020) con Angular, Vue y web/móvil. 💻",
       technologies:
-        "Stack: React, React Native, Next.js, Vue, Angular, TypeScript, JavaScript, HTML, CSS, Sass. Estado: Redux, Redux-Saga, React Query, Zustand. Testing: Jest, React Testing Library, Vitest, Cypress, Enzyme, y automatización QA con Selenium. También trabajo con Google Analytics, Datadog, Git, GitLab, Azure DevOps, Vite, Webpack, Storybook, AWS (Amplify, S3, CloudFront). Pregúntame por un bloque. 🚀",
+        "Stack: React, React Native, Android (Kotlin, Jetpack Compose), Next.js, Vue, Angular, TypeScript, JavaScript, HTML, CSS, Sass. Estado: Redux, Redux-Saga, React Query, Zustand. Testing: Jest, React Testing Library, Vitest, Cypress, Enzyme, y automatización QA con Selenium. También trabajo con Google Analytics, Datadog, Git, GitLab, Azure DevOps, Vite, Webpack, Storybook, AWS (Amplify, S3, CloudFront), SQL Server e IA aplicada al desarrollo (Spec-Driven Development con agentes de Copilot, Claude). Pregúntame por un bloque. 🚀",
       projects:
-        "Contextos clave: plataforma de gestión de seguros (cotización y producto) en K-LAGAN; monitoreo de instrumentación minera en Start Cloud Perú; Nu Skin Vera (skincare y ecommerce) con Globant. Clientes internacionales y entrega de punta a punta. 🌟",
+        "Contextos clave: app Android de servicio en campo para técnicos de asistencia en el hogar (cliente del sector seguros) en K-LAGAN; plataforma de gestión de seguros (cotización y producto) en K-LAGAN; monitoreo de instrumentación minera en Start Cloud Perú; Nu Skin Vera (skincare y ecommerce) con Globant. Clientes internacionales y entrega de punta a punta. 🌟",
       education:
         "Máster en Desarrollo de Aplicaciones y Servicios Web en la VIU (Valencia, 2024) y grado en Ingeniería de Computación en la UNFV, Lima, Perú. 📚",
       languages:

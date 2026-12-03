@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Code2, Database, Cloud, TestTube } from "lucide-react";
+import { Code2, Database, Cloud, TestTube, Smartphone, Server } from "lucide-react";
 
 interface TechStackSectionProps {
   language: "en" | "es";
@@ -21,6 +21,30 @@ export function TechStackSection({ language }: TechStackSectionProps) {
             { name: "React Native", icon: "📱", level: "" },
             { name: "Vue.js & Angular", icon: "◆", level: "" },
             { name: "HTML · CSS · Sass/SCSS", icon: "🎨", level: "" },
+          ],
+        },
+        {
+          title: "Mobile (Android)",
+          icon: Smartphone,
+          color: "from-orange-400 to-orange-600",
+          techs: [
+            { name: "Kotlin (Coroutines, Flow)", icon: "🟣", level: "" },
+            { name: "Jetpack Compose", icon: "🧱", level: "" },
+            { name: "MVVM · Clean Architecture", icon: "🏛️", level: "" },
+            { name: "Koin · Retrofit · Room", icon: "🔧", level: "" },
+            { name: "Firebase (Crashlytics, push)", icon: "🔥", level: "" },
+            { name: "Google Play releases (AAB, R8)", icon: "🚀", level: "" },
+          ],
+        },
+        {
+          title: "Backend & data",
+          icon: Server,
+          color: "from-teal-400 to-teal-600",
+          techs: [
+            { name: "SQL Server (stored procedures)", icon: "🗄️", level: "" },
+            { name: "REST APIs", icon: "🔗", level: "" },
+            { name: "Auth0 · JWT", icon: "🔐", level: "" },
+            { name: "Azure Application Insights (KQL)", icon: "🔎", level: "" },
           ],
         },
         {
@@ -46,6 +70,7 @@ export function TechStackSection({ language }: TechStackSectionProps) {
             { name: "Enzyme", icon: "🔬", level: "" },
             { name: "Cypress", icon: "🌲", level: "" },
             { name: "Selenium (QA automation)", icon: "🤖", level: "" },
+            { name: "MockK · Espresso", icon: "🤳", level: "" },
           ],
         },
         {
@@ -61,6 +86,8 @@ export function TechStackSection({ language }: TechStackSectionProps) {
             { name: "AWS (Amplify, S3, etc.)", icon: "☁️", level: "" },
             { name: "Datadog", icon: "📈", level: "" },
             { name: "Google Analytics", icon: "📊", level: "" },
+            { name: "SonarQube · Checkmarx", icon: "🛡️", level: "" },
+            { name: "GitHub Copilot (agent mode) · Claude", icon: "🧠", level: "" },
           ],
         },
       ],
@@ -79,6 +106,30 @@ export function TechStackSection({ language }: TechStackSectionProps) {
             { name: "React Native", icon: "📱", level: "" },
             { name: "Vue.js y Angular", icon: "◆", level: "" },
             { name: "HTML · CSS · Sass/SCSS", icon: "🎨", level: "" },
+          ],
+        },
+        {
+          title: "Móvil (Android)",
+          icon: Smartphone,
+          color: "from-orange-400 to-orange-600",
+          techs: [
+            { name: "Kotlin (Coroutines, Flow)", icon: "🟣", level: "" },
+            { name: "Jetpack Compose", icon: "🧱", level: "" },
+            { name: "MVVM · Clean Architecture", icon: "🏛️", level: "" },
+            { name: "Koin · Retrofit · Room", icon: "🔧", level: "" },
+            { name: "Firebase (Crashlytics, push)", icon: "🔥", level: "" },
+            { name: "Publicación en Google Play (AAB, R8)", icon: "🚀", level: "" },
+          ],
+        },
+        {
+          title: "Backend y datos",
+          icon: Server,
+          color: "from-teal-400 to-teal-600",
+          techs: [
+            { name: "SQL Server (stored procedures)", icon: "🗄️", level: "" },
+            { name: "REST APIs", icon: "🔗", level: "" },
+            { name: "Auth0 · JWT", icon: "🔐", level: "" },
+            { name: "Azure Application Insights (KQL)", icon: "🔎", level: "" },
           ],
         },
         {
@@ -104,6 +155,7 @@ export function TechStackSection({ language }: TechStackSectionProps) {
             { name: "Enzyme", icon: "🔬", level: "" },
             { name: "Cypress", icon: "🌲", level: "" },
             { name: "Selenium (automatización QA)", icon: "🤖", level: "" },
+            { name: "MockK · Espresso", icon: "🤳", level: "" },
           ],
         },
         {
@@ -119,6 +171,8 @@ export function TechStackSection({ language }: TechStackSectionProps) {
             { name: "AWS (Amplify, S3, etc.)", icon: "☁️", level: "" },
             { name: "Datadog", icon: "📈", level: "" },
             { name: "Google Analytics", icon: "📊", level: "" },
+            { name: "SonarQube · Checkmarx", icon: "🛡️", level: "" },
+            { name: "GitHub Copilot (agent mode) · Claude", icon: "🧠", level: "" },
           ],
         },
       ],
@@ -144,7 +198,7 @@ export function TechStackSection({ language }: TechStackSectionProps) {
         </motion.div>
 
         {/* Bento Grid Layout */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
           {t.categories.map((category, index) => {
             const IconComponent = category.icon;
             return (

@@ -13,12 +13,12 @@ export function HeroSection({ language }: HeroSectionProps) {
     en: {
       greeting: "Hi there! I'm",
       name: "Camila Urquizo",
-      title: "Frontend Developer (React)",
+      title: "Software Developer (React · Mobile)",
       subtitle: "Building intuitive, well-thought-out digital products",
       description:
-        "I have 7 years of experience in software development, working mainly with React and modern technologies across the frontend ecosystem. I also bring QA experience, including test automation with Selenium, and I work with analytics and observability tools such as Google Analytics and Datadog. I focus on clear, accessible, and maintainable interfaces, from code quality to how we measure and monitor products.",
+        "I have 7 years of experience in software development, working mainly with React and modern technologies across the frontend ecosystem. I also bring QA experience, including test automation with Selenium, and I work with analytics and observability tools such as Google Analytics and Datadog. I focus on clear, accessible, and maintainable interfaces, from code quality to how we measure and monitor products. Today I also own a native mobile app end to end, from Kotlin and Jetpack Compose to its backend and SQL Server database.",
       description2:
-        "I'm interested in growing further in frontend architecture and in the use of artificial intelligence applied to development.",
+        "I'm especially interested in AI applied to development: I drive my team's adoption of Spec-Driven Development with AI agents, reusable prompts and skills.",
       cta: "Download CV",
       experience: "7+ Years",
       projects: "International projects",
@@ -27,12 +27,12 @@ export function HeroSection({ language }: HeroSectionProps) {
     es: {
       greeting: "¡Hola! Soy",
       name: "Camila Urquizo",
-      title: "Desarrolladora Frontend (React)",
+      title: "Desarrolladora de software (React · Mobile)",
       subtitle: "Construyendo productos digitales intuitivos y bien pensados",
       description:
-        "Cuento con 7 años de experiencia en desarrollo de software, trabajando principalmente con React y tecnologías modernas del ecosistema frontend. También tengo experiencia en el ámbito de QA, con automatización de pruebas usando Selenium, y con analítica y observabilidad usando herramientas como Google Analytics y Datadog. Me enfoco en interfaces claras, accesibles y mantenibles, desde la calidad del código hasta cómo medimos y monitoreamos el producto.",
+        "Cuento con 7 años de experiencia en desarrollo de software, trabajando principalmente con React y tecnologías modernas del ecosistema frontend. También tengo experiencia en el ámbito de QA, con automatización de pruebas usando Selenium, y con analítica y observabilidad usando herramientas como Google Analytics y Datadog. Me enfoco en interfaces claras, accesibles y mantenibles, desde la calidad del código hasta cómo medimos y monitoreamos el producto. Hoy también llevo de punta a punta una app móvil nativa, desde Kotlin y Jetpack Compose hasta su backend y la base de datos SQL Server.",
       description2:
-        "Me interesa seguir creciendo en arquitectura frontend y en el uso de inteligencia artificial aplicada al desarrollo.",
+        "Me interesa especialmente la IA aplicada al desarrollo: impulso en mi equipo la adopción de Spec-Driven Development con agentes de IA, prompts reutilizables y skills.",
       cta: "Descargar CV",
       experience: "7+ Años",
       projects: "Proyectos internacionales",

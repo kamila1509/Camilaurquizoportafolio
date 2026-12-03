@@ -14,6 +14,20 @@ export function ExperienceSection({ language }: ExperienceSectionProps) {
       experiences: [
         {
           company: "K-LAGAN",
+          position: "Mobile Developer (Android)",
+          period: "2025 - Present",
+          description:
+            "Current project: end-to-end ownership of a field-service Android app for home-assistance technicians and independent providers, for an insurance-sector client. Kotlin, Jetpack Compose and multi-module MVVM / Clean Architecture (Coroutines & Flow, Koin, Retrofit, Room, Auth0, Firebase), plus the app's REST backend and SQL Server stored procedures, production incident diagnosis with Azure Application Insights (KQL), and Google Play releases.",
+          achievements: [
+            "End-to-end ownership: Android app, backend and SQL Server",
+            "Production incidents traced from app to stored procedure (App Insights, KQL)",
+            "Google Play readiness: 16 KB page size, R8, signed AAB releases",
+            "Security: JWT validation and role-based access control",
+            "Led AI adoption with Spec-Driven Development, agents and skills",
+          ],
+        },
+        {
+          company: "K-LAGAN",
           position: "React Software Developer",
           period: "2023 - Present",
           description:
@@ -66,6 +80,20 @@ export function ExperienceSection({ language }: ExperienceSectionProps) {
       title: "Experiencia laboral",
       subtitle: "Web, móvil y seguros — incl. automatización QA y analítica de producto",
       experiences: [
+        {
+          company: "K-LAGAN",
+          position: "Desarrolladora móvil (Android)",
+          period: "2025 - Presente",
+          description:
+            "Proyecto actual: titularidad de punta a punta de una app Android de servicio en campo para técnicos y proveedores autónomos de asistencia en el hogar, para un cliente del sector seguros. Kotlin, Jetpack Compose y arquitectura MVVM / Clean Architecture multimódulo (corrutinas y Flow, Koin, Retrofit, Room, Auth0, Firebase), además del backend REST de la app y los stored procedures en SQL Server, diagnóstico de incidencias de producción con Azure Application Insights (KQL) y publicaciones en Google Play.",
+          achievements: [
+            "Titularidad de punta a punta: app Android, backend y SQL Server",
+            "Incidencias de producción trazadas de la app al stored procedure (App Insights, KQL)",
+            "Preparación para Google Play: 16 KB page size, R8 y AAB firmados",
+            "Seguridad: validación de JWT y control de acceso por rol",
+            "Lideré la adopción de IA con Spec-Driven Development, agentes y skills",
+          ],
+        },
         {
           company: "K-LAGAN",
           position: "React Software Developer",
