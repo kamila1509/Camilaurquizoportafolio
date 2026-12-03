@@ -1,0 +1,184 @@
+/*
+ * Decorative looping animations.
+ *
+ * These used to be motion/react `repeat: Infinity` loops, which animate
+ * x / y / scale / rotate from JavaScript on the main thread every frame.
+ * As plain CSS keyframes on transform/opacity they run on the compositor,
+ * so they stay smooth on mid-range Android phones and don't compete with
+ * scrolling. Duration and delay can be overridden with inline styles.
+ * Keyframes use fixed values (no var()) so Chrome can composite them.
+ */
+
+.kw-float-sm,
+.kw-float,
+.kw-float-lg,
+.kw-heart,
+.kw-wiggle,
+.kw-wiggle-pause,
+.kw-pop,
+.kw-pop-pause,
+.kw-pop-sm,
+.kw-ping,
+.kw-callie,
+.kw-bounce-wiggle,
+.kw-spin,
+.kw-drift-up,
+.kw-drift-down,
+.kw-bg-float,
+.kw-typing,
+.kw-sparkle,
+.kw-orb-1,
+.kw-orb-2,
+.kw-orb-3 {
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+/* Gentle vertical floats */
+.kw-float-sm { animation-name: kw-float-sm; animation-duration: 2s; }
+.kw-float { animation-name: kw-float; animation-duration: 2s; }
+.kw-float-lg { animation-name: kw-float-lg; animation-duration: 4s; }
+@keyframes kw-float-sm { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes kw-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes kw-float-lg { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+/* Hearts around the profile picture */
+.kw-heart { animation-name: kw-heart; animation-duration: 2s; }
+@keyframes kw-heart {
+  0%, 100% { transform: translateY(0); opacity: 0.3; }
+  50% { transform: translateY(-30px); opacity: 0.8; }
+}
+
+/* Wiggles */
+.kw-wiggle { animation-name: kw-wiggle; animation-duration: 3s; }
+@keyframes kw-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  33% { transform: rotate(10deg); }
+  66% { transform: rotate(-10deg); }
+}
+/* 2s wiggle followed by a 3s pause (was repeatDelay: 3) */
+.kw-wiggle-pause { animation-name: kw-wiggle-pause; animation-duration: 5s; }
+@keyframes kw-wiggle-pause {
+  0%, 40%, 100% { transform: rotate(0deg); }
+  13% { transform: rotate(15deg); }
+  27% { transform: rotate(-15deg); }
+}
+
+/* Heartbeat-style pops */
+/* 2s pop followed by a 2s pause (was repeatDelay: 2) */
+.kw-pop-pause { animation-name: kw-pop-pause; animation-duration: 4s; }
+@keyframes kw-pop-pause {
+  0%, 50%, 100% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+}
+.kw-pop-sm { animation-name: kw-pop-sm; animation-duration: 2s; }
+@keyframes kw-pop-sm { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.kw-ping { animation-name: kw-ping; animation-duration: 1.5s; }
+@keyframes kw-ping { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+/* Callie sticker in the hero */
+.kw-callie { animation-name: kw-callie; animation-duration: 3s; }
+@keyframes kw-callie {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-7px) rotate(5deg); }
+  50% { transform: translateY(-10px) rotate(0deg); }
+  66% { transform: translateY(-7px) rotate(-5deg); }
+}
+
+/* Footer emoji bounce + wiggle */
+.kw-bounce-wiggle { animation-name: kw-bounce-wiggle; animation-duration: 2s; }
+@keyframes kw-bounce-wiggle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-7px) rotate(10deg); }
+  50% { transform: translateY(-10px) rotate(0deg); }
+  66% { transform: translateY(-7px) rotate(-10deg); }
+}
+
+.kw-spin { animation-name: kw-spin; animation-duration: 8s; animation-timing-function: linear; }
+@keyframes kw-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Big faded emojis drifting while they turn */
+.kw-drift-up { animation-name: kw-drift-up; animation-duration: 6s; }
+.kw-drift-down { animation-name: kw-drift-down; animation-duration: 8s; }
+@keyframes kw-drift-up {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+@keyframes kw-drift-down {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(20px) rotate(-180deg); }
+  100% { transform: translateY(0) rotate(-360deg); }
+}
+
+/* Floating emojis in the page background */
+.kw-bg-float { animation-name: kw-bg-float; animation-duration: 15s; }
+@keyframes kw-bg-float {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0.1; }
+  50% { transform: translate(10px, -50px) rotate(180deg); opacity: 0.3; }
+  100% { transform: translate(0, 0) rotate(360deg); opacity: 0.1; }
+}
+
+/* Chat "typing" dots */
+.kw-typing { animation-name: kw-typing; animation-duration: 1s; }
+@keyframes kw-typing {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+
+/* Sparkles over the profile picture: only run while hovered */
+.kw-sparkle { animation-name: kw-sparkle; animation-duration: 1.5s; animation-play-state: paused; }
+.group:hover .kw-sparkle { animation-play-state: running; }
+@keyframes kw-sparkle {
+  0%, 100% { transform: scale(0) rotate(0deg); }
+  50% { transform: scale(1) rotate(180deg); }
+}
+
+/*
+ * Background glow orbs. A radial gradient looks like a blurred circle but
+ * costs nothing to draw; the old `blur-3xl` filters on 500–700px layers had
+ * to be re-blurred on every animation frame.
+ */
+.kw-orb {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+}
+.kw-orb-primary { background: radial-gradient(circle closest-side, color-mix(in srgb, var(--primary) 20%, transparent) 55%, transparent); }
+.kw-orb-accent { background: radial-gradient(circle closest-side, color-mix(in srgb, var(--accent) 20%, transparent) 55%, transparent); }
+.kw-orb-secondary { background: radial-gradient(circle closest-side, color-mix(in srgb, var(--secondary) 20%, transparent) 55%, transparent); }
+.kw-glow-primary { background: radial-gradient(circle closest-side, color-mix(in srgb, var(--primary) 70%, transparent), transparent); }
+.kw-glow-accent { background: radial-gradient(circle closest-side, color-mix(in srgb, var(--accent) 70%, transparent), transparent); }
+
+.kw-orb-1 { animation-name: kw-orb-1; animation-duration: 8s; }
+.kw-orb-2 { animation-name: kw-orb-2; animation-duration: 10s; animation-delay: 1s; }
+.kw-orb-3 { animation-name: kw-orb-3; animation-duration: 12s; animation-delay: 2s; }
+@keyframes kw-orb-1 { 0%, 100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.2); opacity: 0.5; } }
+@keyframes kw-orb-2 { 0%, 100% { transform: scale(1); opacity: 0.2; } 50% { transform: scale(1.3); opacity: 0.4; } }
+@keyframes kw-orb-3 {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.3; }
+}
+
+/*
+ * Touch devices: frosted-glass cards sit over a fixed background, so every
+ * scrolled frame has to re-blur what's behind them. The background is already
+ * soft gradients, so the blur is barely visible there; drop it (the header
+ * keeps its blur so text scrolling under it stays readable).
+ */
+@media (hover: none) and (pointer: coarse) {
+  [class*="backdrop-blur"]:not(header) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="kw-"] {
+    animation: none !important;
+  }
+  .kw-orb-3 {
+    transform: translate(-50%, -50%);
+  }
+}

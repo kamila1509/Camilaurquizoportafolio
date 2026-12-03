@@ -7,7 +7,8 @@ interface Sparkle {
   y: number;
 }
 
-const SM_MIN_WIDTH = "(min-width: 640px)";
+// Only on desktop-style pointers: phones and tablets have no cursor to follow.
+const SM_MIN_WIDTH = "(min-width: 640px) and (hover: hover) and (pointer: fine)";
 
 export function KawaiiCursor() {
   const [enabled, setEnabled] = useState(() =>

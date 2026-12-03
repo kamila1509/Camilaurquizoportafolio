@@ -17,9 +17,19 @@ import {
   applyDocumentTheme,
   getStoredIsDark,
 } from "./lib/theme-initialize";
-import { motion } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 
 const SAFARI_THEME_SWITCH_MS = 700;
+
+// Positions are picked once per page load, so re-renders (e.g. the
+// scroll-to-top button appearing) don't make the emojis jump around.
+const FLOATING_EMOJIS = ["⭐", "💫", "✨", "🌸", "💖", "🦄", "🌈", "🎀"].map(
+  (emoji) => ({
+    emoji,
+    left: `${Math.random() * 100}%`,
+    top: `${Math.random() * 100}%`,
+  })
+);
 
 export default function App() {
   const [isDark, setIsDark] = useState(() => getStoredIsDark());
@@ -105,7 +115,7 @@ export default function App() {
       setShowScrollTop(window.scrollY > 500);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -114,6 +124,7 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen relative w-full min-w-0 max-w-full overflow-x-clip">
       {safariThemeSwitch && (
         <SafariThemeSplash
@@ -130,46 +141,11 @@ export default function App() {
         theme={isDark ? "dark" : "light"}
       />
 
-      {/* Background gradient orbs */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.3, 1],
-            opacity: [0.2, 0.4, 0.2],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-          className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/20 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.1, 1],
-            opacity: [0.2, 0.3, 0.2],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2,
-          }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-secondary/20 rounded-full blur-3xl"
-        />
+      {/* Background gradient orbs (CSS-only, see styles/animations.css) */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden>
+        <div className="kw-orb kw-orb-primary kw-orb-1 top-0 right-0 w-[500px] h-[500px]" />
+        <div className="kw-orb kw-orb-accent kw-orb-2 bottom-0 left-0 w-[600px] h-[600px]" />
+        <div className="kw-orb kw-orb-secondary kw-orb-3 top-1/2 left-1/2 w-[700px] h-[700px]" />
       </div>
 
       {/* Header */}
@@ -221,31 +197,23 @@ export default function App() {
       )}
 
       {/* Floating kawaii elements */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        {[...Array(8)].map((_, i) => (
-          <motion.div
+      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden>
+        {FLOATING_EMOJIS.map((item, i) => (
+          <div
             key={i}
-            className="absolute text-4xl opacity-20"
+            className="absolute text-4xl opacity-20 kw-bg-float"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -50, 0],
-              x: [0, Math.random() * 30 - 15, 0],
-              rotate: [0, 360],
-              opacity: [0.1, 0.3, 0.1],
-            }}
-            transition={{
-              duration: 15 + i * 2,
-              repeat: Infinity,
-              delay: i * 2,
+              left: item.left,
+              top: item.top,
+              animationDuration: `${15 + i * 2}s`,
+              animationDelay: `${i * 2}s`,
             }}
           >
-            {["⭐", "💫", "✨", "🌸", "💖", "🦄", "🌈", "🎀"][i]}
-          </motion.div>
+            {item.emoji}
+          </div>
         ))}
       </div>
     </div>
+    </MotionConfig>
   );
 }
