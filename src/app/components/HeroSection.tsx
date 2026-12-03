@@ -74,37 +74,17 @@ export function HeroSection({ language }: HeroSectionProps) {
                 transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
                 className="absolute -top-8 -right-12 lg:-right-16 hidden lg:block"
               >
-                <motion.div
-                  animate={{
-                    y: [0, -10, 0],
-                    rotate: [0, 5, -5, 0],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                  }}
-                  className="relative"
-                >
+                <div className="relative kw-callie">
                   <img
                     src={callieImg}
                     alt="Callie"
                     className="w-24 h-24 lg:w-32 lg:h-32 drop-shadow-lg dark:drop-shadow-[0_0_20px_rgba(255,110,199,0.9)]"
                   />
                   {/* React sticker on bandana */}
-                  <motion.div
-                    animate={{
-                      rotate: [0, 360],
-                    }}
-                    transition={{
-                      duration: 8,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                    className="absolute top-2 right-2 w-8 h-8 bg-[#61DAFB] rounded-full flex items-center justify-center text-xs shadow-lg"
-                  >
+                  <div className="absolute top-2 right-2 w-8 h-8 bg-[#61DAFB] rounded-full flex items-center justify-center text-xs shadow-lg kw-spin">
                     ⚛️
-                  </motion.div>
-                </motion.div>
+                  </div>
+                </div>
               </motion.div>
               <h2 className="text-3xl lg:text-4xl font-semibold text-foreground/80 mb-2">
                 {t.title}
@@ -159,37 +139,28 @@ export function HeroSection({ language }: HeroSectionProps) {
             transition={{ duration: 0.6 }}
             className="relative"
           >
-            <motion.div
-              animate={{
-                y: [0, -20, 0],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="relative bg-gradient-to-br from-card via-secondary/20 to-accent/30 rounded-[3rem] p-4 sm:p-8 shadow-2xl backdrop-blur-sm border border-border w-full min-w-0"
+            <div
+              className="kw-float-lg relative bg-gradient-to-br from-card via-secondary/20 to-accent/30 rounded-[3rem] p-4 sm:p-8 shadow-2xl backdrop-blur-sm border border-border w-full min-w-0"
               style={{
                 boxShadow: "var(--shadow-kawaii)",
               }}
             >
               <div className="aspect-square bg-gradient-to-br from-primary/20 to-accent/20 rounded-[2.5rem] flex items-center justify-center relative overflow-hidden">
                 {/* Decorative elements */}
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                  className="absolute inset-0 opacity-20"
+                <div
+                  className="absolute inset-0 opacity-20 kw-spin"
+                  style={{ animationDuration: "20s" }}
                 >
-                  <div className="absolute top-10 left-10 w-20 h-20 bg-primary rounded-full blur-2xl" />
-                  <div className="absolute bottom-10 right-10 w-32 h-32 bg-accent rounded-full blur-3xl" />
-                </motion.div>
+                  <div className="absolute top-6 left-6 w-28 h-28 rounded-full kw-glow-primary" />
+                  <div className="absolute bottom-4 right-4 w-48 h-48 rounded-full kw-glow-accent" />
+                </div>
 
                 {/* Profile picture */}
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
-                  className="relative z-10 w-full h-full p-4"
+                  className="group relative z-10 w-full h-full p-4"
                 >
                   <div className="w-full h-full rounded-[2rem] overflow-hidden border-4 border-white/50 dark:border-primary/30 shadow-2xl">
                     <motion.img
@@ -202,63 +173,48 @@ export function HeroSection({ language }: HeroSectionProps) {
                   </div>
 
                   {/* Sparkle overlay on hover */}
-                  <motion.div
-                    className="absolute inset-0 pointer-events-none"
-                    initial={{ opacity: 0 }}
-                    whileHover={{ opacity: 1 }}
+                  <div
+                    className="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    aria-hidden
                   >
                     {[...Array(4)].map((_, i) => (
-                      <motion.div
+                      <div
                         key={i}
-                        className="absolute text-3xl"
+                        className="absolute text-3xl kw-sparkle"
                         style={{
                           left: `${20 + i * 20}%`,
                           top: `${15 + i * 20}%`,
-                        }}
-                        animate={{
-                          scale: [0, 1, 0],
-                          rotate: [0, 180, 360],
-                        }}
-                        transition={{
-                          duration: 1.5,
-                          repeat: Infinity,
-                          delay: i * 0.2,
+                          animationDelay: `${i * 0.2}s`,
                         }}
                       >
                         ✨
-                      </motion.div>
+                      </div>
                     ))}
-                  </motion.div>
+                  </div>
                 </motion.div>
 
                 {/* Floating hearts around photo */}
                 {[...Array(6)].map((_, i) => (
-                  <motion.div
+                  <div
                     key={i}
-                    className="absolute"
+                    className="absolute kw-heart"
                     style={{
                       left: `${10 + i * 15}%`,
                       top: `${5 + (i % 3) * 30}%`,
+                      animationDuration: `${2 + i * 0.5}s`,
+                      animationDelay: `${i * 0.3}s`,
                     }}
-                    animate={{
-                      y: [0, -30, 0],
-                      opacity: [0.3, 0.8, 0.3],
-                    }}
-                    transition={{
-                      duration: 2 + i * 0.5,
-                      repeat: Infinity,
-                      delay: i * 0.3,
-                    }}
+                    aria-hidden
                   >
                     <Heart className="w-6 h-6 text-primary fill-primary" />
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
               {/* Decorative corners */}
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary rounded-full blur-2xl opacity-50" />
-              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-accent rounded-full blur-3xl opacity-50" />
-            </motion.div>
+              <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full kw-glow-primary opacity-50" />
+              <div className="absolute -bottom-10 -left-10 w-44 h-44 rounded-full kw-glow-accent opacity-50" />
+            </div>
           </motion.div>
         </div>
       </div>

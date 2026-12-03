@@ -175,21 +175,13 @@ export function ExperienceSection({ language }: ExperienceSectionProps) {
             viewport={{ once: true }}
             className="absolute -left-2 bottom-0 hidden md:block"
           >
-            <motion.div
-              animate={{
-                y: [0, -8, 0],
-              }}
-              transition={{
-                duration: 2.5,
-                repeat: Infinity,
-              }}
-            >
+            <div className="kw-float" style={{ animationDuration: "2.5s" }}>
               <img
                 src={callieImg}
                 alt="Callie Guide"
                 className="w-20 h-20 drop-shadow-xl dark:drop-shadow-[0_0_18px_rgba(255,110,199,0.8)]"
               />
-            </motion.div>
+            </div>
           </motion.div>
 
           <div className="space-y-8">

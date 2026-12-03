@@ -114,20 +114,16 @@ export function Footer({ language }: FooterProps) {
           {/* Kawaii decorative elements */}
           <div className="flex justify-center gap-4 text-3xl">
             {["✨", "💖", "🌸", "🦄", "🌈"].map((emoji, i) => (
-              <motion.span
+              <span
                 key={i}
-                animate={{
-                  y: [0, -10, 0],
-                  rotate: [0, 10, -10, 0],
-                }}
-                transition={{
-                  duration: 2 + i * 0.3,
-                  repeat: Infinity,
-                  delay: i * 0.2,
+                className="inline-block kw-bounce-wiggle"
+                style={{
+                  animationDuration: `${2 + i * 0.3}s`,
+                  animationDelay: `${i * 0.2}s`,
                 }}
               >
                 {emoji}
-              </motion.span>
+              </span>
             ))}
           </div>
         </motion.div>

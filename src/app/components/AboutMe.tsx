@@ -121,18 +121,7 @@ export function AboutMe({ language }: AboutMeProps) {
         >
           <h2 className="text-5xl mb-4 bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent inline-flex items-center gap-3">
             {t.title}
-            <motion.span
-              animate={{
-                rotate: [0, 15, -15, 0],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                repeatDelay: 3,
-              }}
-            >
-              ✨
-            </motion.span>
+            <span className="inline-block kw-wiggle-pause">✨</span>
           </h2>
         </motion.div>
 
@@ -150,19 +139,7 @@ export function AboutMe({ language }: AboutMeProps) {
             className="lg:col-span-2 p-8 rounded-[2rem] bg-card/60 backdrop-blur-xl border-2 border-border shadow-soft"
           >
             <div className="flex items-start gap-4 mb-4">
-              <motion.div
-                animate={{
-                  scale: [1, 1.2, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  repeatDelay: 2,
-                }}
-                className="text-4xl"
-              >
-                💖
-              </motion.div>
+              <div className="text-4xl kw-pop-pause">💖</div>
               <div>
                 <h3 className="text-3xl mb-2">{t.intro}</h3>
                 <div className="text-muted-foreground leading-relaxed space-y-4">
@@ -226,18 +203,12 @@ export function AboutMe({ language }: AboutMeProps) {
                     whileHover={{ x: 5 }}
                     className="flex items-center gap-3 p-3 rounded-xl bg-background/40 border border-border/30"
                   >
-                    <motion.div
-                      animate={{
-                        scale: [1, 1.1, 1],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        delay: index * 0.3,
-                      }}
+                    <div
+                      className="kw-pop-sm"
+                      style={{ animationDelay: `${index * 0.3}s` }}
                     >
                       <hobby.icon className="w-5 h-5 text-accent" />
-                    </motion.div>
+                    </div>
                     <span className="text-sm">{hobby.text}</span>
                   </motion.div>
                 ))}
@@ -251,19 +222,9 @@ export function AboutMe({ language }: AboutMeProps) {
             >
               <h3 className="text-2xl mb-4 flex items-center gap-2">
                 {t.values}
-                <motion.span
-                  animate={{
-                    rotate: [0, 10, -10, 0],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                  }}
-                  className="text-2xl"
-                  aria-hidden
-                >
+                <span className="inline-block text-2xl kw-wiggle" aria-hidden>
                   🐶
-                </motion.span>
+                </span>
               </h3>
               <div className="text-muted-foreground leading-relaxed space-y-4">
                 {t.valuesParagraphs.map((paragraph, i) => (
@@ -276,34 +237,12 @@ export function AboutMe({ language }: AboutMeProps) {
 
         {/* Decorative elements */}
         <div className="absolute top-10 right-10 pointer-events-none">
-          <motion.div
-            animate={{
-              y: [0, -20, 0],
-              rotate: [0, 360],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-            }}
-            className="text-6xl opacity-20"
-          >
-            🦄
-          </motion.div>
+          <div className="text-6xl opacity-20 kw-drift-up">🦄</div>
         </div>
         <div className="absolute bottom-10 left-10 pointer-events-none">
-          <motion.div
-            animate={{
-              y: [0, 20, 0],
-              rotate: [0, -360],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-            }}
-            className="text-5xl opacity-20"
-          >
+          <div className="text-5xl opacity-20 kw-drift-down">
             🌈
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

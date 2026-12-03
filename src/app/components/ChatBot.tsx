@@ -228,17 +228,10 @@ export function ChatBot({ language, theme }: ChatBotProps) {
           boxShadow: "0 8px 32px rgba(255, 110, 199, 0.4)",
         }}
       >
-        <motion.img
+        <img
           src={callieImg}
           alt="Callie"
-          className="w-12 h-12 sm:w-16 sm:h-16 dark:drop-shadow-[0_0_15px_rgba(255,110,199,0.8)]"
-          animate={{
-            y: [0, -5, 0],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-          }}
+          className="w-12 h-12 sm:w-16 sm:h-16 kw-float-sm dark:drop-shadow-[0_0_15px_rgba(255,110,199,0.8)]"
         />
       </motion.button>
 
@@ -264,37 +257,22 @@ export function ChatBot({ language, theme }: ChatBotProps) {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   {/* Callie Avatar */}
-                  <motion.div
-                    animate={{
-                      rotate: [0, 10, -10, 0],
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                    }}
-                    className="w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-full flex items-center justify-center p-1"
+                  <div
+                    className="w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-full flex items-center justify-center p-1 kw-wiggle"
+                    style={{ animationDuration: "2s" }}
                   >
                     <img
                       src={callieImg}
                       alt="Callie"
                       className="w-full h-full dark:drop-shadow-[0_0_10px_rgba(255,110,199,0.6)]"
                     />
-                  </motion.div>
+                  </div>
                   <div className="min-w-0 pr-1">
                     <h3 className="font-medium text-sm sm:text-base truncate">
                       {useGradioEmbed ? t.gradioTitle : t.title}
                     </h3>
                     <div className="flex items-center gap-1 text-xs opacity-90">
-                      <motion.div
-                        animate={{
-                          scale: [1, 1.3, 1],
-                        }}
-                        transition={{
-                          duration: 1.5,
-                          repeat: Infinity,
-                        }}
-                        className="w-2 h-2 bg-green-300 rounded-full"
-                      />
+                      <div className="w-2 h-2 bg-green-300 rounded-full kw-ping" />
                       Online
                     </div>
                   </div>
@@ -355,18 +333,10 @@ export function ChatBot({ language, theme }: ChatBotProps) {
                       <div className="bg-secondary/50 p-4 rounded-2xl rounded-bl-md border border-border">
                         <div className="flex gap-2">
                           {[0, 1, 2].map((i) => (
-                            <motion.div
+                            <div
                               key={i}
-                              animate={{
-                                scale: [1, 1.3, 1],
-                                opacity: [0.5, 1, 0.5],
-                              }}
-                              transition={{
-                                duration: 1,
-                                repeat: Infinity,
-                                delay: i * 0.2,
-                              }}
-                              className="w-2 h-2 bg-primary rounded-full"
+                              className="w-2 h-2 bg-primary rounded-full kw-typing"
+                              style={{ animationDelay: `${i * 0.2}s` }}
                             />
                           ))}
                         </div>

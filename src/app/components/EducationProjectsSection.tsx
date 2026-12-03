@@ -184,20 +184,13 @@ export function EducationProjectsSection({ language }: EducationProjectsSectionP
               {/* Decorative elements */}
               <div className="flex gap-2 pt-4">
                 {["🎓", "📚", "💻", "🌟"].map((emoji, i) => (
-                  <motion.div
+                  <div
                     key={i}
-                    animate={{
-                      y: [0, -10, 0],
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      delay: i * 0.2,
-                    }}
-                    className="text-3xl"
+                    className="text-3xl kw-float"
+                    style={{ animationDelay: `${i * 0.2}s` }}
                   >
                     {emoji}
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
